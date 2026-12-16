@@ -1,0 +1,27 @@
+module JK_FF_tb;
+
+reg j, k, clk, reset;
+wire q, qbar;
+
+JK_FF uut(j, k, clk, reset, q, qbar);
+
+initial
+begin
+    clk = 0;
+    forever #5 clk = ~clk;
+end
+
+initial
+begin
+    reset=1; j=0; k=0; #10;
+    reset=0;
+
+    j=0; k=0; #10;
+    j=0; k=1; #10;
+    j=1; k=0; #10;
+    j=1; k=1; #20;
+
+    $finish;
+end
+
+endmodule
